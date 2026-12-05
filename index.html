@@ -1,334 +1,790 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sportify — Sports Smartcards</title>
 
-    <title>Sportify</title>
-    <!--google fonts-->
-    <link href='http://fonts.googleapis.com/css?family=Lato:100,300,400,700,900,100italic,300italic,400italic,700italic,900italic' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Karla:400,400italic,700,700italic' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-   
-    <link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, Lora, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    />
 
-    <link rel="icon" href="images/favicon.png" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', '"Montserrat"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        editorial: ['"Lora"', 'serif'],
+                    },
+                    colors: {
+                        court: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        pitch: {
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        slatefield: {
+                            850: '#111827',
+                            900: '#0b1120',
+                            950: '#060913',
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 20px 45px -15px rgba(15, 23, 42, 0.12)',
+                        'editorial-hover': '0 28px 60px -15px rgba(234, 88, 12, 0.18)',
+                    }
+                }
+            }
+        };
+    </script>
 
-    <!--stylesheet-->
-    <link rel="stylesheet" href="css/selectric.css"/>
-    <!--font awesome stylesheet-->
-    <link rel="stylesheet" href="css/font-awesome.min.css"/>
-    <!--swipe box stylesheet-->
-    <link rel="stylesheet" href="css/swipebox.css"/>
-    <!-- mean menu stylesheet-->
-    <link rel="stylesheet" href="css/meanmenu.css"/>
-    <!--slick slider stylesheet-->
-    <link rel="stylesheet" href="css/slick.css"/>
-    <link rel="stylesheet" href="css/slick-theme.css"/>
-    <!--bootstrap stylesheets-->
-    <link rel="stylesheet" href="css/bootstrap.css"/>
-    <link rel="stylesheet" href="css/bootstrap-theme.css"/>
-    <!--animate stylesheet-->
-    <link rel="stylesheet" href="css/animate.css"/>
-    <!--main stylesheet-->
-    <link rel="stylesheet" href="css/main.css"/>
+    <style>
+        /* Subtle athletic pitch/court grid background */
+        .athletic-grid {
+            background-image:
+                linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Smooth fade-in for slider panels */
+        @keyframes slideReveal {
+            from {
+                opacity: 0.35;
+                transform: scale(1.015);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .slide-active {
+            animation: slideReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Preloader smooth fade */
+        #preloader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
 </head>
+<body class="bg-stone-50 text-slate-900 font-sans antialiased selection:bg-orange-500 selection:text-white overflow-x-hidden">
 
-<body>
-<!--pre-loader-->
-<div class="preloader">
-    <div class="loadr">
-        <svg  viewbox="0 0 74.6 81">
-            <path d="M67.8,12.9C51.7,5.2,26.2,0.2,26.2,0.2c-10.9-1.8-9.3,11.4-9,20.2c0,0.7,0.1,1.4,0.1,2c7.8,1.5,19.7,4,29.2,7.4c11.4,4.1,9.6,8.3,9.2,16c-0.2,4.9-0.4,14,1.1,21.3c7.7,1.4,13.8,1.9,13.1-0.3c-6.3-7.2-0.1-29.6,1.8-34.2C73.3,28.7,79.3,18.4,67.8,12.9z">      </path>
-            <path d="M58.9,79.5c-6.5-5.6-6.2-23.6-5.8-31.3c0.4-7.7,2.1-11.9-9.2-16c-15.3-5.5-37.3-8.8-37.3-8.8c-9.1-1.1-6.6,8.4-5.5,15.1c1.7,10,5.4,22,7.9,27.8c2.8,6.5,8.9,7.3,8.9,7.3S65.4,85.1,58.9,79.5z"></path>
-        </svg>
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 transition-opacity duration-500">
+        <div class="flex flex-col items-center gap-4">
+            <div class="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-lg shadow-orange-500/30 animate-pulse">
+                <svg class="h-9 w-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3.6 9h16.8M3.6 15h16.8" />
+                    <path d="M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18" />
+                </svg>
+            </div>
+            <span class="font-display text-xs font-bold tracking-[0.25em] uppercase text-stone-300">Sportify</span>
+        </div>
     </div>
-</div>
-<!--pre-loader ends-->
 
-<!--header-->
-<header>
-    <div class="header header-main header-var2 fadeIn">
-       <div class="container">
-                <div class="row">
-                    <div class="col-md-5">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md transition-all">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
 
-                        <div class="left-nav">
-                            <nav class="nav-collapse">
-                                <ul class="main-menu left">
-                                   
-                                    
-                                    
-                                    
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
+                <!-- Partner & Brand Logos -->
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <a href="index.html" class="group flex items-center gap-3 rounded-xl p-1 transition hover:bg-stone-100/80" aria-label="Sportify Home">
+                        <img
+                            src="https://maysadb.github.io/smartcards/images/logo.png"
+                            alt="Sportify Logo"
+                            class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/140x70/f97316/ffffff?text=Sportify';"
+                        />
+                    </a>
 
-                    
-                    <div class="" >
-                        <div class="right-nav">
-                            <div class="wrapper-links">
-                                <img  align='right' width="125"  height="125" src="images/logo.png" alt="logo"/>
-  <img  align='left'  width="200"  height="125" src="images/fislogo.png" alt="logo"/>
- 
-                   
-                     
-                            </div>
-                            <br>      <br>       <br>  
-                                <br>      <br>       <br>  
-                                <br>    
-                            <nav class="nav-collapse">
-                                <ul class="main-menu right">
-                                     <li><a href="index.html">Home</a>
-                                        
-                                    </li>
-                                    
-                                    <li><a href="index.html">About Us</a>
-                                        
-                                    </li>
-                                 
-                                 <li>
-                                        <a href="#op">Discover Our sports</a>
-                                        
-                                        
-                                    </li>
-                                   
-                                   <li><a href="contact.html">contact us</a>
-                                        
-                                    </li>
-                                
-                               
-                                </ul>
-                                
-                            </nav>
-                        </div>
-                    </div>
+                    <span class="h-8 w-px bg-stone-200" aria-hidden="true"></span>
+
+                    <a href="index.html" class="group flex items-center rounded-xl p-1 transition hover:bg-stone-100/80" aria-label="FIS Partner Logo">
+                        <img
+                            src="https://maysadb.github.io/smartcards/images/fislogo.png"
+                            alt="FIS Logo"
+                            class="h-11 sm:h-13 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/180x70/0f172a/ffffff?text=FIS+Partner';"
+                        />
+                    </a>
                 </div>
 
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
+                    <a href="index.html" class="rounded-full px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-orange-50 hover:text-orange-600">
+                        Home
+                    </a>
+                    <a href="index.html" class="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-orange-50 hover:text-orange-600">
+                        About Us
+                    </a>
+                    <a href="#op" class="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600">
+                        Discover Our sports
+                    </a>
+                    <a href="contact.html" class="rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-orange-500 hover:text-orange-600">
+                        contact us
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Trigger -->
+                <button
+                    id="mobile-menu-btn"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav"
+                    aria-label="Toggle Menu"
+                    class="inline-flex md:hidden items-center justify-center rounded-xl border border-stone-200 bg-white p-2.5 text-slate-800 shadow-xs transition hover:border-orange-500 hover:text-orange-600"
+                >
+                    <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-nav" class="hidden md:hidden border-t border-stone-200 py-3 pb-4">
+                <div class="flex flex-col space-y-1.5">
+                    <a href="index.html" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-orange-50 hover:text-orange-600">
+                        Home
+                    </a>
+                    <a href="index.html" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-orange-50 hover:text-orange-600">
+                        About Us
+                    </a>
+                    <a href="#op" class="rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-600">
+                        Discover Our sports
+                    </a>
+                    <a href="contact.html" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-orange-50 hover:text-orange-600">
+                        contact us
+                    </a>
+                </div>
             </div>
         </div>
-   
-</header>
-<!--header ends-->
+    </header>
 
+    <!-- Hero / Interactive Multi-Slide Showcase -->
+    <section class="athletic-grid relative pt-6 pb-12 sm:pt-10 sm:pb-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-
-<!--slider main-->
-<section class="wrapper-home-slider variation-two variation-three-boxed">
-    <div class="container">
-        <div class="box-slider-var3-outer">
-            <div class="box-slider-var3">
-                     <div>
-                    <a href="recipe-detail_pizza.html">
-                        <img src="images/banner2.png" alt=""/></a>
-               
-                </div>
+            <!-- Editorial Top Bar -->
+            <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <a href="recipe-detail_pizza.html">
-                        <img src="images/1.png" alt=""/></a>
-               
+                    <span class="inline-flex items-center gap-2 rounded-full bg-orange-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-700">
+                        <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+                        Sportify Interactive Smartcards
+                    </span>
+                    <h1 class="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
+                        Play, Explore &amp; Master Every Sport
+                    </h1>
                 </div>
-                <div>
-                    <a href="recipe-detail_pizza.html">
-                        <img src="images/3.png" alt=""/></a>
-               
-                </div>
-              
-               
-
+                <p class="font-editorial italic text-sm sm:text-base text-slate-600 max-w-md">
+                    Dynamic challenges, agility drills, and court-inspired smartcards built for movement.
+                </p>
             </div>
-            <div class="corner-image bg-corner-slider-var3">
-                 </div>
-        </div>
-    </div>
-</section>
 
-<!--slider main ends-->
+            <!-- Slider Frame -->
+            <div class="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-slate-950 shadow-editorial">
+                <!-- Decorative Athletic Corner Accent -->
+                <div class="pointer-events-none absolute -right-12 -top-12 z-10 h-40 w-40 rounded-full bg-orange-500/20 blur-2xl"></div>
+                <div class="pointer-events-none absolute -bottom-14 -left-14 z-10 h-44 w-44 rounded-full bg-emerald-500/15 blur-2xl"></div>
 
-<!--hottest recipes-->
-<section class="hot-recipes-var2 ext-var3 corner-bg-var" id="op" >
-    <div class="container">
-        <div class="wrapper-hot-recipe-var2">
-            <div class="hot-recipes-bordered">
-                <div class="heading-var1 text-center animated wow flipInX">
-                    <h2><a href="#">Discover Our Sports </a></h2>
-                  <span class="heading-bell">
-                       <svg class="icon-container" width="25" height="19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 19">
+                <!-- Slides Container -->
+                <div id="hero-slides" class="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-slate-900">
 
-                           <g>
-                               <title>background</title>
-                               <rect fill="none"  height="21" width="27" y="-1" x="-1"/>
-                           </g>
-                           <g>
-                               <title>Layer 1</title>
-                               <path class="icon-svg"  d="m24.671816,17.625433c0,0.438 -0.286999,0.801001 -0.681,0.935001c-0.095001,0.036999 -0.198002,0.064999 -0.318001,0.064999l-16.000998,0c-0.553,0 -1,-0.448 -1,-1c0,-0.553999 0.447,-1 1,-1l14.950999,0c-0.500999,-5.053999 -4.764997,-9 -9.950999,-9c-5.523,0 -10,4.477001 -10,10c0,0 0.063,1 -1,1c-1.062,0 -1,-1 -1,-1c0,-5.769999 4.071,-10.581999 9.495001,-11.734999c-0.306002,-0.52 -0.495001,-1.117001 -0.495001,-1.765001c0,-1.933999 1.566999,-3.499999 3.5,-3.499999c1.931999,0 3.499,1.567 3.499,3.499999c0,0.739 -0.232998,1.423 -0.624998,1.989c4.984999,1.459 8.625998,6.056 8.625998,11.511l0,0zm-11.499,-15c-0.828999,0 -1.500999,0.670001 -1.500999,1.499001c0,0.827999 0.672001,1.5 1.500999,1.5c0.828001,0 1.499001,-0.672001 1.499001,-1.5c0,-0.829 -0.671,-1.499001 -1.499001,-1.499001l0,0z" clip-rule="evenodd" fill-rule="evenodd"/>
-                           </g>
-                       </svg>                 </span>
+                    <!-- Slide 1 -->
+                    <div data-slide class="slide-active relative h-full w-full">
+                        <a href="recipe-detail_pizza.html" class="block h-full w-full group">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/banner2.png"
+                                alt="Sportify Featured Showcase Banner"
+                                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+                                onerror="this.onerror=null; this.src='https://placehold.co/1400x600/0f172a/f97316?text=Sportify+Smartcards+Showcase';"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-7 sm:left-8 flex items-center justify-between gap-4">
+                                <span class="inline-flex items-center gap-2 rounded-xl bg-white/95 px-4 py-2 text-xs sm:text-sm font-bold text-slate-900 shadow-md backdrop-blur-xs group-hover:bg-orange-500 group-hover:text-white transition">
+                                    Explore Feature Card
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                    </svg>
+                                </span>
+                                <span class="hidden sm:inline-block rounded-full bg-slate-900/70 px-3.5 py-1 text-xs font-medium text-stone-200 backdrop-blur-xs">
+                                    01 / 03
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div data-slide class="hidden relative h-full w-full">
+                        <a href="recipe-detail_pizza.html" class="block h-full w-full group">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/1.png"
+                                alt="Sportify Action Highlight 1"
+                                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+                                onerror="this.onerror=null; this.src='https://placehold.co/1400x600/1e293b/ffffff?text=Sportify+Action+Highlight+01';"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-7 sm:left-8 flex items-center justify-between gap-4">
+                                <span class="inline-flex items-center gap-2 rounded-xl bg-white/95 px-4 py-2 text-xs sm:text-sm font-bold text-slate-900 shadow-md backdrop-blur-xs group-hover:bg-orange-500 group-hover:text-white transition">
+                                    Explore Feature Card
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                    </svg>
+                                </span>
+                                <span class="hidden sm:inline-block rounded-full bg-slate-900/70 px-3.5 py-1 text-xs font-medium text-stone-200 backdrop-blur-xs">
+                                    02 / 03
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div data-slide class="hidden relative h-full w-full">
+                        <a href="recipe-detail_pizza.html" class="block h-full w-full group">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/3.png"
+                                alt="Sportify Action Highlight 3"
+                                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+                                onerror="this.onerror=null; this.src='https://placehold.co/1400x600/0f172a/10b981?text=Sportify+Action+Highlight+03';"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-7 sm:left-8 flex items-center justify-between gap-4">
+                                <span class="inline-flex items-center gap-2 rounded-xl bg-white/95 px-4 py-2 text-xs sm:text-sm font-bold text-slate-900 shadow-md backdrop-blur-xs group-hover:bg-orange-500 group-hover:text-white transition">
+                                    Explore Feature Card
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                    </svg>
+                                </span>
+                                <span class="hidden sm:inline-block rounded-full bg-slate-900/70 px-3.5 py-1 text-xs font-medium text-stone-200 backdrop-blur-xs">
+                                    03 / 03
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+
                 </div>
 
-                <div class="hot-row" >
-                    <div class="split-images-var2 col-size text-center">
-                        <div class="image-first inner-split">
-                            <div class="image common-split animated wow flipInY animation-delay100ms">
-                                <a href="BASKETBALL.html"><img height="250" src="images/33.png" alt="image"/></a>
-                            </div>
-                            <div class="intro common-split animated wow flipInY animation-delay200ms">
-                                <div class="intro-inner ">
-                                    <h3><a href="BASKETBALL.html">Basketball</a></h3>
-                                    <div class="short-separator"></div>
-                                    <p>
-                                  Show off your shooting, dribbling, and teamwork as you tackle challenges inspired by the court.
+                <!-- Previous & Next Controls -->
+                <button
+                    id="prev-slide"
+                    type="button"
+                    aria-label="Previous slide"
+                    class="absolute left-3 sm:left-5 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/25 bg-slate-950/60 text-white backdrop-blur-md transition hover:scale-105 hover:bg-orange-500 hover:border-orange-500"
+                >
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
 
-                                    </p>
-                                  <BR> <BR> <BR> 
-                                    <a class="read-more" href="BASKETBALL.html">Discover more</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <button
+                    id="next-slide"
+                    type="button"
+                    aria-label="Next slide"
+                    class="absolute right-3 sm:right-5 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/25 bg-slate-950/60 text-white backdrop-blur-md transition hover:scale-105 hover:bg-orange-500 hover:border-orange-500"
+                >
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
 
-                    <div class="split-images-var2 col-size text-center">
-                        <div class="image-first inner-split">
-                           
-                            <div class="image common-split animated wow flipInY animation-delay300ms">
-                                <a href="Authletics.html"><img src="images/6.png" alt="image"/></a>
-                           <br><br> </div>
-                            <div class="intro common-split animated wow flipInY animation-delay400ms">
-                                <div class="intro-inner">
-                                    <h3><a href="Authletics.html">Athletics </a></h3>
-                                    <div class="short-separator"></div>
-                                    <p>Run, jump, and throw your way through dynamic challenges inspired by track and field events.
-                                  </p>
-                                    <a class="read-more" href="Authletics.html">Discover more</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                
-                    
-                    <div class="split-images-var2 col-size text-center">
-                        <div class="intro-first inner-split">
-                            <div class="image common-split animated wow flipInY animation-delay600ms">
-                                <a href="Tennis.html"><img src="images/2.png" alt="image"/></a>
-                            </div>
-                            <div class="intro common-split animated wow flipInY animation-delay500ms">
-                                <div class="intro-inner">
-                                    <h3><a href="Tennis.html">Tennis  </a></h3>
-                                    <div class="short-separator"></div>
-                                    <p>Test your skills with forehands, backhands, and serves in this fast-paced game of precision and agility.
-                               </p>
-                                    <a class="read-more" href="Tennis.html">Discover more</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                     
-                     <div class="split-images-var2 col-size text-center">
-                        <div class="intro-first inner-split">
-                            <div class="image common-split animated wow flipInY animation-delay600ms">
-                                <a href="Soccer.html">
-                                    <img src="images/4.png" alt="image"/></a>
-                            </div>
-                            <div class="intro common-split animated wow flipInY animation-delay500ms">
-                                <div class="intro-inner">
-                                    <h3><a href="Soccer.html">Soccer </a></h3>
-                                    <div class="short-separator"></div>
-                                    <p>Experience the excitement of goals, dribbles, and celebrations in the world’s most popular sport.
-                                    </p>
-                                    <a class="read-more" href="Soccer.html">Discover more</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-     <div class="split-images-var2 col-size text-center">
-                        <div class="image-first inner-split">
-                            <div class="image common-split animated wow flipInY animation-delay100ms">
-                                <a href="Gymnastics.html">
-                                    <img height="250" src="images/5.png" alt="image"/></a>
-                            </div>
-                            <div class="intro common-split animated wow flipInY animation-delay200ms">
-                                <div class="intro-inner ">
-                                    <h3><a href="Gymnastics.html">Gymnastics</a></h3>
-                                    <div class="short-separator"></div>
-                                    <p>
-                                  Balance, stretch, and leap as you explore the grace and strength of gymnastics.
-
-                                    </p>
-                                  <BR> <BR> <BR> 
-                                    <a class="read-more" href="Gymnastics.html">Discover more</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+                <!-- Slide Indicators / Dots -->
+                <div class="absolute bottom-4 sm:bottom-7 left-1/2 z-20 -translate-x-1/2 flex items-center gap-2.5 rounded-full bg-slate-950/55 px-3.5 py-2 backdrop-blur-md">
+                    <button type="button" data-dot="0" aria-label="Go to slide 1" class="h-2.5 w-7 rounded-full bg-orange-500 transition-all"></button>
+                    <button type="button" data-dot="1" aria-label="Go to slide 2" class="h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+                    <button type="button" data-dot="2" aria-label="Go to slide 3" class="h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
                 </div>
             </div>
-         
         </div>
-    </div>
-</section>
+    </section>
 
+    <!-- Discover Our Sports Section -->
+    <section id="op" class="py-14 sm:py-20 bg-white border-t border-stone-200/80">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-<!--footer-->
-<div class="">
-    <div class="">
-        <div class="footer-inner">
-           
-
-            <div class="subs-social-options">
-                <div class="row custom-row-footer">
-                    <div class="col-md-6 custom-col-options">
-                        <div class="left-side">
-                            <div class="widget widget-footer news-letter-signup">
-                                <h2>Newsletter Signup</h2>
-
-                                <form class="subs-form" action="#" method="post">
-                                    <div class="email-field">
-                                        <input type="email" name="email" placeholder="Enter you email address"/>
-                                        <button><i class="fa fa-paper-plane-o"></i></button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="col-md-6">
-                        <div class="right-side">
-                            <div class="widget widget-footer social-icons">
-                                <h2>Get Social with Us</h2>
-                                <ul>
-                                    <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-youtube-play"></i></a></li>
-                                    <li><a href="#"><i class="fa fa-flickr"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Section Header -->
+            <div class="mx-auto max-w-2xl text-center mb-12 sm:mb-16">
+                <div class="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1 text-xs font-bold uppercase tracking-widest text-orange-700">
+                    <span>Sportify Collection</span>
+                </div>
+                <h2 class="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                    <a href="#op" class="hover:text-orange-600 transition">Discover Our Sports</a>
+                </h2>
+                <div class="mx-auto mt-4 flex items-center justify-center gap-3">
+                    <span class="h-1 w-10 rounded-full bg-orange-500"></span>
+                    <svg class="h-5 w-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span class="h-1 w-10 rounded-full bg-orange-500"></span>
                 </div>
             </div>
-           
-         
-        </div>
-    </div>
-</div>
-<!--footer ends-->
-<script src="js/jquery-1.11.3.min.js"></script>
-<script src="js/jquery-ui.js"></script>
-<script src="js/slick.min.js"></script>
-<script src="js/jquery.meanmenu.js"></script>
-<script src="js/jquery.selectric.min.js"></script>
-<script src="js/wow.js"></script>
-<script src="js/jquery.form.js"></script>
-<script src="js/jquery.validate.min.js"></script>
-<script src="js/jquery.swipebox.js"></script>
-<script src="js/custom.js"></script>
 
+            <!-- 5 Sports Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+
+                <!-- 1. Basketball -->
+                <article class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-stone-50/70 shadow-editorial transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:bg-white hover:shadow-editorial-hover">
+                    <div>
+                        <a href="BASKETBALL.html" class="block relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/33.png"
+                                alt="Basketball"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/ea580c/ffffff?text=Basketball';"
+                            />
+                            <span class="absolute top-4 left-4 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300 backdrop-blur-xs">
+                                Court
+                            </span>
+                        </a>
+                        <div class="p-6 sm:p-7">
+                            <h3 class="font-display text-2xl font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                <a href="BASKETBALL.html">Basketball</a>
+                            </h3>
+                            <div class="my-3 h-1 w-12 rounded-full bg-orange-500/80 transition-all duration-300 group-hover:w-20"></div>
+                            <p class="text-sm sm:text-base leading-relaxed text-slate-600">
+                                Show off your shooting, dribbling, and teamwork as you tackle challenges inspired by the court.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
+                        <a
+                            href="BASKETBALL.html"
+                            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-orange-600"
+                        >
+                            <span>Discover more</span>
+                            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2. Athletics -->
+                <article class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-stone-50/70 shadow-editorial transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:bg-white hover:shadow-editorial-hover">
+                    <div>
+                        <a href="Authletics.html" class="block relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/6.png"
+                                alt="Athletics"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/0f172a/ffffff?text=Athletics';"
+                            />
+                            <span class="absolute top-4 left-4 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-xs">
+                                Track &amp; Field
+                            </span>
+                        </a>
+                        <div class="p-6 sm:p-7">
+                            <h3 class="font-display text-2xl font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                <a href="Authletics.html">Athletics</a>
+                            </h3>
+                            <div class="my-3 h-1 w-12 rounded-full bg-orange-500/80 transition-all duration-300 group-hover:w-20"></div>
+                            <p class="text-sm sm:text-base leading-relaxed text-slate-600">
+                                Run, jump, and throw your way through dynamic challenges inspired by track and field events.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
+                        <a
+                            href="Authletics.html"
+                            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-orange-600"
+                        >
+                            <span>Discover more</span>
+                            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 3. Tennis -->
+                <article class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-stone-50/70 shadow-editorial transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:bg-white hover:shadow-editorial-hover">
+                    <div>
+                        <a href="Tennis.html" class="block relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/2.png"
+                                alt="Tennis"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/059669/ffffff?text=Tennis';"
+                            />
+                            <span class="absolute top-4 left-4 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-300 backdrop-blur-xs">
+                                Precision
+                            </span>
+                        </a>
+                        <div class="p-6 sm:p-7">
+                            <h3 class="font-display text-2xl font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                <a href="Tennis.html">Tennis</a>
+                            </h3>
+                            <div class="my-3 h-1 w-12 rounded-full bg-orange-500/80 transition-all duration-300 group-hover:w-20"></div>
+                            <p class="text-sm sm:text-base leading-relaxed text-slate-600">
+                                Test your skills with forehands, backhands, and serves in this fast-paced game of precision and agility.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
+                        <a
+                            href="Tennis.html"
+                            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-orange-600"
+                        >
+                            <span>Discover more</span>
+                            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 4. Soccer -->
+                <article class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-stone-50/70 shadow-editorial transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:bg-white hover:shadow-editorial-hover">
+                    <div>
+                        <a href="Soccer.html" class="block relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/4.png"
+                                alt="Soccer"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/15803d/ffffff?text=Soccer';"
+                            />
+                            <span class="absolute top-4 left-4 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-lime-300 backdrop-blur-xs">
+                                Pitch
+                            </span>
+                        </a>
+                        <div class="p-6 sm:p-7">
+                            <h3 class="font-display text-2xl font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                <a href="Soccer.html">Soccer</a>
+                            </h3>
+                            <div class="my-3 h-1 w-12 rounded-full bg-orange-500/80 transition-all duration-300 group-hover:w-20"></div>
+                            <p class="text-sm sm:text-base leading-relaxed text-slate-600">
+                                Experience the excitement of goals, dribbles, and celebrations in the world’s most popular sport.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
+                        <a
+                            href="Soccer.html"
+                            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-orange-600"
+                        >
+                            <span>Discover more</span>
+                            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 5. Gymnastics -->
+                <article class="group flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-200/90 bg-stone-50/70 shadow-editorial transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:bg-white hover:shadow-editorial-hover">
+                    <div>
+                        <a href="Gymnastics.html" class="block relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                            <img
+                                src="https://maysadb.github.io/smartcards/images/5.png"
+                                alt="Gymnastics"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/be123c/ffffff?text=Gymnastics';"
+                            />
+                            <span class="absolute top-4 left-4 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-300 backdrop-blur-xs">
+                                Balance &amp; Grace
+                            </span>
+                        </a>
+                        <div class="p-6 sm:p-7">
+                            <h3 class="font-display text-2xl font-bold text-slate-900 group-hover:text-orange-600 transition">
+                                <a href="Gymnastics.html">Gymnastics</a>
+                            </h3>
+                            <div class="my-3 h-1 w-12 rounded-full bg-orange-500/80 transition-all duration-300 group-hover:w-20"></div>
+                            <p class="text-sm sm:text-base leading-relaxed text-slate-600">
+                                Balance, stretch, and leap as you explore the grace and strength of gymnastics.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
+                        <a
+                            href="Gymnastics.html"
+                            class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition group-hover:bg-orange-600"
+                        >
+                            <span>Discover more</span>
+                            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-stone-200 border-t border-slate-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+
+                <!-- Newsletter Signup -->
+                <div class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8">
+                    <h2 class="font-display text-2xl font-bold text-white">Newsletter Signup</h2>
+                    <p class="mt-2 text-sm text-slate-400">
+                        Get fresh sports smartcards, activity challenges, and updates straight to your inbox.
+                    </p>
+
+                    <form id="newsletter-form" action="#" method="post" class="mt-5">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input
+                                id="newsletter-email"
+                                type="email"
+                                name="email"
+                                required
+                                placeholder="Enter you email address"
+                                class="w-full flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 transition"
+                            />
+                            <button
+                                type="submit"
+                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition hover:bg-orange-600 active:scale-[0.99]"
+                                aria-label="Subscribe to Newsletter"
+                            >
+                                <span>Subscribe</span>
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Interactive Feedback Message Box -->
+                        <div
+                            id="newsletter-feedback"
+                            role="status"
+                            aria-live="polite"
+                            class="hidden mt-3.5 rounded-xl border px-4 py-2.5 text-sm font-medium"
+                        ></div>
+                    </form>
+                </div>
+
+                <!-- Get Social with Us -->
+                <div class="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8">
+                    <h2 class="font-display text-2xl font-bold text-white">Get Social with Us</h2>
+                    <p class="mt-2 text-sm text-slate-400">
+                        Follow Sportify across social channels for highlights, smartcard tips, and community play.
+                    </p>
+
+                    <ul class="mt-6 flex flex-wrap items-center gap-3">
+                        <li>
+                            <a href="#" aria-label="Facebook" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-stone-300 transition hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Twitter" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-stone-300 transition hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M22 5.8a8.49 8.49 0 01-2.36.64 4.13 4.13 0 001.81-2.27 8.21 8.21 0 01-2.61 1 4.1 4.1 0 00-7 3.74 11.64 11.64 0 01-8.45-4.29 4.16 4.16 0 00-.55 2.07 4.09 4.09 0 001.82 3.41 4.05 4.05 0 01-1.86-.51v.05a4.1 4.1 0 003.29 4 4.21 4.21 0 01-1.85.07 4.11 4.11 0 003.83 2.84A8.22 8.22 0 013 18.34a11.57 11.57 0 006.29 1.85A11.59 11.59 0 0021 8.45v-.53A8.43 8.43 0 0022 5.8z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="LinkedIn" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-stone-300 transition hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.98 1.98 0 100 3.96 1.98 1.98 0 000-3.96zM20.44 13.02c0-2.75-1.47-4.03-3.43-4.03-1.58 0-2.29.87-2.68 1.48V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.87 1.02 1.87 2.52V19.5h3.38l-.16-6.48z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Google Plus" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-stone-300 transition hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M9.5 10.5v3h4.2c-.17 1.1-1.27 3.2-4.2 3.2-2.53 0-4.6-2.1-4.6-4.7s2.07-4.7 4.6-4.7c1.44 0 2.41.61 2.96 1.14l2.02-1.95C13.17 5.31 11.5 4.5 9.5 4.5 5.36 4.5 2 7.86 2 12s3.36 7.5 7.5 7.5c4.33 0 7.2-3.04 7.2-7.32 0-.49-.05-.87-.12-1.24H9.5zm12.5 0h-2V8.5h-1.8v2h-2v1.8h2v2h1.8v-2h2V10.5z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="YouTube" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-stone-300 transition hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                                    <path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 00-1.94 1.95A28.7 28.7 0 002 12a28.7 28.7 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 001.94-1.95A28.7 28.7 0 0022 12a28.7 28.7 0 00-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Flickr" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-stone-300 transition hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                                    <circle cx="8" cy="12" r="3.4" />
+                                    <circle cx="16" cy="12" r="3.4" />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        (function () {
+            "use strict";
+
+            // Preloader dismissal
+            window.addEventListener("load", function () {
+                const preloader = document.getElementById("preloader");
+                if (preloader) {
+                    preloader.classList.add("fade-out");
+                    setTimeout(function () {
+                        preloader.style.display = "none";
+                    }, 500);
+                }
+            });
+
+            // Mobile Navigation Toggle
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+            const iconOpen = document.getElementById("menu-icon-open");
+            const iconClose = document.getElementById("menu-icon-close");
+
+            if (mobileBtn && mobileNav) {
+                mobileBtn.addEventListener("click", function () {
+                    const isExpanded = mobileBtn.getAttribute("aria-expanded") === "true";
+                    mobileBtn.setAttribute("aria-expanded", String(!isExpanded));
+                    mobileNav.classList.toggle("hidden");
+                    iconOpen.classList.toggle("hidden");
+                    iconClose.classList.toggle("hidden");
+                });
+            }
+
+            // Hero Multi-Slide Controller
+            const slides = Array.from(document.querySelectorAll("[data-slide]"));
+            const dots = Array.from(document.querySelectorAll("[data-dot]"));
+            const prevBtn = document.getElementById("prev-slide");
+            const nextBtn = document.getElementById("next-slide");
+            let currentSlide = 0;
+            let autoPlayTimer = null;
+
+            function showSlide(index) {
+                if (!slides.length) return;
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides.forEach(function (slide, idx) {
+                    const active = idx === currentSlide;
+                    slide.classList.toggle("hidden", !active);
+                    slide.classList.toggle("slide-active", active);
+                });
+
+                dots.forEach(function (dot, idx) {
+                    const active = idx === currentSlide;
+                    dot.classList.toggle("w-7", active);
+                    dot.classList.toggle("bg-orange-500", active);
+                    dot.classList.toggle("w-2.5", !active);
+                    dot.classList.toggle("bg-white/50", !active);
+                });
+            }
+
+            function startAutoPlay() {
+                stopAutoPlay();
+                autoPlayTimer = setInterval(function () {
+                    showSlide(currentSlide + 1);
+                }, 5500);
+            }
+
+            function stopAutoPlay() {
+                if (autoPlayTimer) {
+                    clearInterval(autoPlayTimer);
+                    autoPlayTimer = null;
+                }
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener("click", function () {
+                    showSlide(currentSlide - 1);
+                    startAutoPlay();
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener("click", function () {
+                    showSlide(currentSlide + 1);
+                    startAutoPlay();
+                });
+            }
+
+            dots.forEach(function (dot, idx) {
+                dot.addEventListener("click", function () {
+                    showSlide(idx);
+                    startAutoPlay();
+                });
+            });
+
+            // Touch swipe support for hero slider
+            const sliderContainer = document.getElementById("hero-slides");
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            if (sliderContainer) {
+                sliderContainer.addEventListener("touchstart", function (e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                    stopAutoPlay();
+                }, { passive: true });
+
+                sliderContainer.addEventListener("touchend", function (e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const deltaX = touchEndX - touchStartX;
+                    if (Math.abs(deltaX) > 45) {
+                        if (deltaX < 0) {
+                            showSlide(currentSlide + 1);
+                        } else {
+                            showSlide(currentSlide - 1);
+                        }
+                    }
+                    startAutoPlay();
+                }, { passive: true });
+            }
+
+            startAutoPlay();
+
+            // Newsletter Form Interactive Feedback
+            const newsletterForm = document.getElementById("newsletter-form");
+            const emailInput = document.getElementById("newsletter-email");
+            const feedbackBox = document.getElementById("newsletter-feedback");
+
+            if (newsletterForm && emailInput && feedbackBox) {
+                newsletterForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const emailValue = emailInput.value.trim();
+
+                    feedbackBox.classList.remove(
+                        "hidden",
+                        "border-emerald-500/40",
+                        "bg-emerald-950/60",
+                        "text-emerald-300",
+                        "border-rose-500/40",
+                        "bg-rose-950/60",
+                        "text-rose-300"
+                    );
+
+                    if (!emailValue || !emailValue.includes("@")) {
+                        feedbackBox.classList.add("border-rose-500/40", "bg-rose-950/60", "text-rose-300");
+                        feedbackBox.textContent = "Please enter a valid email address to subscribe.";
+                        return;
+                    }
+
+                    feedbackBox.classList.add("border-emerald-500/40", "bg-emerald-950/60", "text-emerald-300");
+                    feedbackBox.textContent = "Thank you for subscribing to Sportify smartcards with " + emailValue + "!";
+                    emailInput.value = "";
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
